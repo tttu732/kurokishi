@@ -1,0 +1,201 @@
+/* 黒騎士よ、生きろ 公式サイト
+   色はゲームと同じ：灰の石（ash）・鉄（iron）・骨の白（bone）・姫君の紫（violet）・血の赤（blood、要所だけ） */
+:root {
+  --ash: #CFD2D3;
+  --iron: #23262B;
+  --iron-soft: #3A3F46;
+  --pewter: #6B7178;
+  --bone: #ECEDEA;
+  --violet: #5A4A6B;
+  --blood: #9E1F24;
+  --gold: #A88B4A;
+  --mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --latin: 'Pirata One', 'Shippori Mincho', serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--mincho);
+  font-weight: 500;
+  color: var(--iron);
+  background: var(--ash) url(img/stone.webp) repeat;
+  background-size: 360px;
+  line-height: 1.9;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+
+/* ── ヒーロー：鉄の地に、墨の騎士と縦書きの題 ── */
+.hero {
+  position: relative;
+  min-height: min(100vh, 860px);
+  background: var(--iron);
+  color: var(--bone);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+}
+.hero-knight {
+  justify-self: end;
+  height: min(100vh, 860px);
+  width: auto;
+  max-width: none;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 0 40px rgba(0, 0, 0, .5));
+}
+.hero-copy { padding: 48px 6vw 48px 2vw; }
+.title {
+  margin: 0;
+  font-weight: 800;
+  writing-mode: vertical-rl;
+  font-size: clamp(56px, 8vw, 112px);
+  line-height: 1.15;
+  letter-spacing: .08em;
+  height: 6.2em;
+  float: right;
+  margin-left: 4vw;
+}
+.title span { display: block; }
+.title span + span { margin-top: 1.4em; color: var(--bone); }
+.lead {
+  word-break: keep-all;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 800;
+  margin: 0 0 18px;
+  line-height: 1.7;
+}
+.lead::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: var(--blood);
+  margin-top: 18px;
+}
+.sub { word-break: keep-all; color: var(--ash); margin: 0 0 28px; font-size: 15px; }
+.store { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.soon {
+  display: inline-block;
+  border: 1px solid var(--bone);
+  padding: 10px 22px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+.free { font-size: 13px; color: var(--ash); }
+
+/* ── 章 ── */
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.chapter { padding: 96px 0 40px; }
+.num {
+  font-family: var(--latin);
+  color: var(--gold);
+  font-size: 26px;
+  margin: 0;
+  line-height: 1;
+}
+.chapter h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  margin: 6px 0 32px;
+  line-height: 1.3;
+}
+
+/* 物語 */
+.story-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+.story-text p { font-size: 18px; margin: 0 0 1.2em; max-width: 34em; }
+.story-pendant { margin: 0; text-align: center; }
+.story-pendant img { width: min(300px, 80%); margin: 0 auto; }
+.story-pendant figcaption { color: var(--violet); font-weight: 800; margin-top: 12px; }
+
+/* 遊び方 */
+.feature {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.feature:nth-of-type(even) { grid-template-columns: 1fr 1.6fr; }
+.feature:nth-of-type(even) img { order: 2; }
+.feature img {
+  border: 6px solid var(--iron);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(35, 38, 43, .28);
+}
+.feature h3 { font-size: 24px; font-weight: 800; margin: 0 0 8px; line-height: 1.4; }
+.feature p { margin: 0; }
+
+/* 登場人物 */
+.cast-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.cast-grid figure { margin: 0; }
+.cast-grid img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+  background: var(--iron);
+  border-bottom: 3px solid var(--iron);
+}
+.cast-grid figure:first-child img { object-fit: contain; background: var(--iron); }
+.cast-grid figcaption { font-size: 14px; line-height: 1.8; margin-top: 10px; }
+.cast-grid b { display: block; font-size: 18px; font-weight: 800; }
+
+/* 結末 */
+.modes { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.modes li { background: rgba(236, 237, 234, .55); border-left: 3px solid var(--iron); padding: 14px 16px; }
+.modes li:last-child { border-left-color: var(--violet); }
+.modes b { display: block; font-size: 18px; font-weight: 800; }
+.count { font-weight: 800; }
+
+/* もう一度 */
+.again {
+  margin: 72px -24px 0;
+  padding: 64px 24px;
+  background: var(--iron);
+  color: var(--bone);
+  text-align: center;
+}
+.again-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 0 0 20px; }
+.again .soon { margin-bottom: 10px; }
+.again .free { display: block; }
+
+/* フッター */
+.foot { background: #15171A; color: var(--ash); text-align: center; padding: 40px 24px 48px; font-size: 13px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; margin-bottom: 16px; }
+.foot p { margin: 4px 0; }
+.foot .credit, .foot .copy { color: var(--pewter); }
+
+/* ── 規約・サポート ── */
+body.legal { background: var(--ash) url(img/stone.webp) repeat; background-size: 360px; }
+.legal-body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  background: rgba(236, 237, 234, .72);
+  min-height: 100vh;
+}
+.legal-body h1 { font-size: 28px; font-weight: 800; line-height: 1.4; border-bottom: 3px solid var(--iron); padding-bottom: 12px; }
+.legal-body h2 { font-size: 19px; font-weight: 800; margin-top: 2em; }
+.legal-body h3 { font-size: 16px; font-weight: 800; margin-top: 1.6em; }
+.legal-body p, .legal-body li { font-size: 15px; }
+.back { font-size: 14px; }
+
+/* ── 狭い画面（375px まで） ── */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-knight { justify-self: center; height: 64vh; max-height: 520px; margin-top: 8px; }
+  .hero-copy { padding: 8px 24px 48px; }
+  .title { writing-mode: horizontal-tb; float: none; height: auto; margin: 0 0 16px; font-size: 44px; }
+  .title span + span { margin-top: 0; }
+  .story-grid, .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; gap: 16px; }
+  .feature:nth-of-type(even) img { order: 0; }
+  .cast-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .modes { grid-template-columns: 1fr; }
+  .chapter { padding-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
